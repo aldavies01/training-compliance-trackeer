@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('completions', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreignId('staff_id')->constrained();
-            $table->foreignId('course_id')->constrained();
+            $table->foreignId('staff_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('course_id')->constrained()->cascadeOnDelete();
             $table->date('completion_date');
+            $table->unique(['staff_id', 'course_id', 'completion_date']);
         });
     }
 
